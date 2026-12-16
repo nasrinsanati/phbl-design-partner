@@ -4,13 +4,43 @@ from agent import run_phbl_agent
 
 def suggest_teks(grade, topic):
     text = f"{grade} {topic}".lower()
-    if "5" in text and any(word in text for word in ["water", "weather", "ocean", "evapor", "cycle"]):
+
+    # 5th grade water cycle
+    if "5" in text and any(w in text for w in ["water", "weather", "ocean", "evapor", "cycle", "puddle"]):
         return (
             "5.10A Explain how the Sun and the ocean interact in the water cycle and affect weather.\n"
-            "5.1B Ask questions and define problems based on observations or information from text, phenomena, models, or investigations.\n"
+            "5.1A Ask questions and define problems based on observations or information from text, phenomena, models, or investigations.\n"
             "5.1E Collect observations and measurements as evidence.\n"
             "5.3B Communicate explanations and solutions that connect evidence to scientific ideas."
         )
+
+    # 2nd grade shadows / light
+    if "2" in text and any(w in text for w in ["shadow", "light", "sun"]):
+        return (
+            "2.8B Demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows.\n"
+            "2.1A Ask questions and define problems based on observations.\n"
+            "2.1E Collect observations and measurements as evidence.\n"
+            "2.3B Communicate explanations that connect evidence to scientific ideas."
+        )
+
+    # 8th grade seasons / Earth tilt
+    if "8" in text and any(w in text for w in ["season", "tilt", "earth", "sun", "daylight"]):
+        return (
+            "8.9A Model and describe how the tilted Earth revolves around the Sun, causing changes in seasons.\n"
+            "8.1A Ask questions and define problems based on observations or information from text, phenomena, models, or investigations.\n"
+            "8.1E Collect observations and measurements as evidence.\n"
+            "8.3B Communicate explanations and solutions that connect evidence to scientific ideas."
+        )
+
+    # 4th grade erosion
+    if "4" in text and any(w in text for w in ["erosion", "weathering", "deposition", "land", "surface"]):
+        return (
+            "4.10B Model and describe slow changes to Earth's surface caused by weathering, erosion, and deposition from water, wind, and ice.\n"
+            "4.1A Ask questions and define problems based on observations or information from text, phenomena, models, or investigations.\n"
+            "4.1E Collect observations and measurements as evidence.\n"
+            "4.3B Communicate explanations and solutions that connect evidence to scientific ideas."
+        )
+
     return ""
 
 st.set_page_config(page_title="PhBL Design Partner", page_icon="🔬")
@@ -44,7 +74,7 @@ with st.sidebar:
         help="Paste codes and wording, such as 5.10A. You can add more than one.",
         placeholder="5.10A Explain how the Sun and the ocean interact in the water cycle and affect weather.",
     )
-    topic = st.text_input("Curriculum topic", value=st.session_state.context["topic"])    
+    topic = st.text_input("Curriculum topic", value=st.session_state.context["topic"])
     objectives = st.text_area("Learning objectives", value=st.session_state.context["objectives"])
     student_context = st.text_area(
         "Student context (optional)",
@@ -96,7 +126,6 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-       
     if st.button("Suggest TEKS from grade and topic"):
         suggested = suggest_teks(grade, topic)
         if suggested:
@@ -104,7 +133,7 @@ with st.sidebar:
             st.rerun()
         else:
             st.warning("No built-in match. Paste the TEKS from your scope and sequence.")
-            
+
 stage_label = st.radio(
     "Current stage",
     [
